@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav {
+            background-color: #444;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+        section {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff;
+        }
+        .login-form {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 0.5rem;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .login-form button:hover {
+            background-color: #555;
+        }
+        .error {
+            color: red;
+            font-size: 0.9rem;
+        }
+        .portfolio {
+            display: none;
+        }
+        .project {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 1rem;
+        }
+        .project img {
+            max-width: 100%;
+            height: auto;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .contact-form button {
+            padding: 0.5rem 1rem;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .contact-form button:hover {
+            background-color: #555;
+        }
+        .logout {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .logout:hover {
+            background-color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+    <div id="login-container" class="login-container">
+        <form id="login-form" class="login-form">
+            <h2>Login</h2>
+            <input type="text" id="username" placeholder="Username/Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+            <div id="error-message" class="error"></div>
+        </form>
+    </div>
+
+    <div id="portfolio" class="portfolio">
+        <button id="logout-btn" class="logout">Logout</button>
+        <header>
+            <h1>My Portfolio</h1>
+        </header>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        
+        <section id="home">
+            <h2>Home / Landing Page</h2>
+            <p>Welcome to my portfolio! I am a passionate developer showcasing my work and skills. Feel free to explore the sections below.</p>
+        </section>
+        
+        <section id="about">
+            <h2>About Me</h2>
+            <p>I am a web developer with a background in computer science. My skills include HTML, CSS, JavaScript, and more. I am interested in creating user-friendly websites and solving real-world problems through code.</p>
+        </section>
+        
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="project">
+                <h3>Project 1: Personal Website</h3>
+                <img src="https://via.placeholder.com/400x200?text=Project+1" alt="Project 1 Image">
+                <p>A responsive blog website built with HTML, CSS, and JavaScript. Features include dynamic content loading and user comments.</p>
+            </div>
+            <div class="project">
+                <h3>Project 2: E-commerce Site</h3>
+                <img src="https://via.placeholder.com/400x200?text=Project+2" alt="Project 2 Image">
+                <p>An online store prototype with shopping cart functionality, payment integration, and admin panel.</p>
+            </div>
+            <div class="project">
+                <h3>Project 3: Blog Platform</h3>
+                <img src="https://via.placeholder.com/400x200?text=Project+3" alt="Project 3 Image">
+                <p>A web app that fetches real-time weather data using APIs, with a clean UI and location-based forecasts.</p>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <h2>Contact</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <p>Alternatively, reach me at:</p>
+            <p>Email: johncepmar.morales@csucc.edu.ph</p>
+            <p>Phone: 09457211682</p>
+        </section>
+    </div>
+
+    <script>
+        // Mock authentication (for demo purposes only; not secure)
+        const validUsername = 'user';
+        const validPassword = 'pass';
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            if (username === validUsername && password === validPassword) {
+                document.getElementById('login-container').style.display = 'none';
+                document.getElementById('portfolio').style.display = 'block';
+                errorMessage.textContent = '';
+            } else {
+                errorMessage.textContent = 'Incorrect username or password.';
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Sigurado ka bang mag-logout?')) {
+                document.getElementById('portfolio').style.display = 'none';
+                document.getElementById('login-container').style.display = 'flex';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            }
+        });
+    </script>
+</body>
+</html>
